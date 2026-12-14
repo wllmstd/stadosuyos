@@ -1,6 +1,27 @@
 import Chars from "@/components/motion/Chars";
 import PaintStage from "@/components/paint/PaintStage";
+import BrushStroke from "@/components/paint/BrushStroke";
+import { brushStroke, sampleCubics, type Pt } from "@/lib/brush";
 import { niches } from "@/lib/site";
+
+const P = (x: number, y: number): Pt => ({ x, y });
+
+// a loose wave with a flick at the end, and a thinner dry-brush line under it
+const SWOOSH = brushStroke(
+  sampleCubics([
+    [P(10, 38), P(120, 12), P(215, 54), P(335, 34)],
+    [P(335, 34), P(455, 14), P(545, 10), P(645, 29)],
+    [P(645, 29), P(705, 41), P(752, 37), P(790, 17)],
+  ]),
+  { width: 17, seed: 7, bristles: 17 },
+);
+const SWOOSH_UNDER = brushStroke(
+  sampleCubics([
+    [P(48, 54), P(170, 42), P(300, 60), P(440, 48)],
+    [P(440, 48), P(560, 38), P(650, 44), P(722, 53)],
+  ]),
+  { width: 5, seed: 21, bristles: 5, tail: 4 },
+);
 
 export default function Hero() {
   return (
@@ -19,17 +40,9 @@ export default function Hero() {
             <Chars text="Osuyos" delay={300} />
           </span>
         </h1>
-        <svg className="hero__swoosh" viewBox="0 0 800 64" preserveAspectRatio="none" aria-hidden="true" data-r="write" style={{ ["--d" as string]: "450ms" }}>
-          <defs>
-            <filter id="dry" x="-5%" y="-40%" width="110%" height="180%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.035 0.6" numOctaves="2" seed="4" result="n" />
-              <feDisplacementMap in="SourceGraphic" in2="n" scale="9" />
-            </filter>
-          </defs>
-          <g filter="url(#dry)" fill="none" strokeLinecap="round">
-            <path d="M8 40 C 96 8, 190 54, 310 30 S 530 8, 650 32 S 744 40, 792 20" pathLength={1} strokeDasharray="1" strokeDashoffset="0" stroke="var(--cerulean)" strokeWidth="16" />
-            <path d="M40 50 C 160 36, 300 58, 440 44 S 640 40, 720 50" pathLength={1} strokeDasharray="1" strokeDashoffset="0" stroke="var(--taupe)" strokeWidth="5" opacity=".7" />
-          </g>
+        <svg className="hero__swoosh" viewBox="0 0 800 64" aria-hidden="true" data-r="write" style={{ ["--d" as string]: "450ms" }}>
+          <BrushStroke id="sw-main" shape={SWOOSH} color="var(--cerulean)" extent={[-40, -30, 900, 130]} normalized />
+          <BrushStroke id="sw-under" shape={SWOOSH_UNDER} color="var(--taupe)" extent={[-40, -30, 900, 130]} opacity={0.75} normalized />
         </svg>
         <p className="hero__sub" data-r="chpop" style={{ ["--d" as string]: "500ms" }}>
           I design and build interfaces, websites and apps.

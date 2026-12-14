@@ -56,7 +56,8 @@ html.loading .header { opacity: 0; animation: none; }
 .hero__name { font-size: var(--text-display); color: var(--ink); position: relative; }
 .hero__line { display: block; }
 .hero__line--blue { color: var(--cerulean); }
-.hero__swoosh { display: block; width: min(60%, 640px); height: clamp(30px, 4.4vw, 56px); margin-top: clamp(6px, 1.2vw, 16px); overflow: visible; }
+.hero__swoosh { display: block; width: min(60%, 640px); height: auto; aspect-ratio: 800 / 64; margin-top: clamp(6px, 1.2vw, 16px); overflow: visible; }
+@media (max-width: 700px) { .hero__swoosh { width: min(88%, 420px); } }
 .hero__sub { margin-top: clamp(12px, 2vw, 22px); font-size: clamp(17px, 2vw, 22px); max-width: 30ch; line-height: 1.35; font-weight: 500; }
 .hero__tags { list-style: none; margin: clamp(14px, 2vw, 22px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .hero__cue { position: absolute; z-index: 3; right: var(--gutter); top: clamp(88px, 14vh, 120px); display: inline-flex; gap: 8px; align-items: center; color: var(--ink); padding: 8px 2px; }

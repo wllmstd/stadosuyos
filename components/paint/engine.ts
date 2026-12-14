@@ -37,6 +37,12 @@ interface Run {
   mid: Pt | null;
   carry: number;
   bristles: Bristle[];
+  /** smoothed travel direction, so streaks can sit across the stroke */
+  dir: { x: number; y: number };
+  /** distance walked so far */
+  dist: number;
+  /** where the previous stamp landed, and the brush radius there */
+  sp: { x: number; y: number; r: number } | null;
 }
 
 const mulberry32 = (a: number) => () => {
@@ -64,6 +70,14 @@ const SPACING: Record<BrushId, (s: number) => number> = {
   wash: (s) => Math.max(2, s * 0.15),
 };
 const FLAT_ANGLE = -0.62;
+/** fixed fine streaks inside a round stroke: position across the brush, tone, strength, phase */
+const STREAKS = [
+  { u: -0.66, k: -0.1, w: 0.09, ph: 0.4 },
+  { u: -0.3, k: 0.09, w: 0.14, ph: 2.1 },
+  { u: 0.12, k: -0.13, w: 0.08, ph: 3.7 },
+  { u: 0.5, k: 0.08, w: 0.12, ph: 5.2 },
+  { u: 0.74, k: -0.09, w: 0.07, ph: 1.3 },
+];
 
 export class PaintEngine {
   readonly canvas: HTMLCanvasElement;
@@ -113,17 +127,18 @@ export class PaintEngine {
     const rng = mulberry32(stroke.seed);
     const bristles: Bristle[] = [];
     if (stroke.brush === "flat") {
-      const n = Math.max(6, Math.round(stroke.size * 0.85));
+      const n = Math.max(8, Math.round(stroke.size * 1.05));
+      const gap = stroke.size / (n - 1);
       for (let i = 0; i < n; i++) {
         bristles.push({
-          u: (i / (n - 1)) * 2 - 1 + (rng() - 0.5) * 0.06,
-          r: Math.max(0.8, stroke.size * 0.045 * (0.8 + rng() * 0.8)),
+          u: (i / (n - 1)) * 2 - 1 + (rng() - 0.5) * 0.02,
+          r: Math.max(0.45, gap * (0.54 + rng() * 0.1)),
           a: 0.6 + rng() * 0.4,
-          color: shade(stroke.color, (rng() - 0.5) * 0.28),
+          color: shade(stroke.color, (rng() - 0.5) * 0.36),
         });
       }
     }
-    return { stroke, rng, last: null, mid: null, carry: 0, bristles, prev: bristles.map(() => null) };
+    return { stroke, rng, last: null, mid: null, carry: 0, bristles, prev: bristles.map(() => null), dir: { x: 1, y: 0 }, dist: 0, sp: null };
   }
 
   /* ---------- live drawing ---------- */
@@ -188,6 +203,13 @@ export class PaintEngine {
 
   private finish(run: Run) {
     if (run.mid && run.last) this.quad(run, run.mid, run.last, run.last);
+    if (run.stroke.brush === "round" && run.sp) {
+      const { ctx } = this;
+      ctx.fillStyle = run.stroke.color;
+      ctx.beginPath();
+      ctx.arc(run.sp.x, run.sp.y, run.sp.r, 0, 6.2832);
+      ctx.fill();
+    }
   }
 
   private quad(run: Run, a: Pt, c: Pt, b: Pt) {
@@ -217,17 +239,62 @@ export class PaintEngine {
 
   /* ---------- brushes ---------- */
 
-  private stamp(run: Run, x: number, y: number, p: number, _dx: number, _dy: number) {
+  private stamp(run: Run, x: number, y: number, p: number, dx: number, dy: number) {
     const { ctx } = this;
     const { stroke, rng } = run;
     const { size, color } = stroke;
+    const dl = Math.hypot(dx, dy);
+    if (dl > 0.05) {
+      const k = 0.35;
+      const nx = run.dir.x * (1 - k) + (dx / dl) * k;
+      const ny = run.dir.y * (1 - k) + (dy / dl) * k;
+      const nl = Math.hypot(nx, ny) || 1;
+      run.dir = { x: nx / nl, y: ny / nl };
+      run.dist += dl;
+    }
     switch (stroke.brush) {
       case "round": {
-        const r = (size / 2) * (0.5 + 0.5 * p);
-        ctx.fillStyle = color;
+        const r = Math.max(0.6, (size / 2) * (0.5 + 0.5 * p));
+        const pv = run.sp;
+        run.sp = { x, y, r };
+        if (!pv) {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, 6.2832);
+          ctx.fill();
+          break;
+        }
+        const sx = x - pv.x;
+        const sy = y - pv.y;
+        const sl = Math.hypot(sx, sy);
+        if (sl < 0.01) break;
+        const ux = sx / sl;
+        const uy = sy / sl;
+        // body: butt-capped, overlapping the last segment slightly so no seams show
+        ctx.lineCap = "butt";
+        ctx.strokeStyle = color;
+        ctx.lineWidth = r * 2;
         ctx.beginPath();
-        ctx.arc(x, y, Math.max(0.6, r), 0, 6.2832);
-        ctx.fill();
+        ctx.moveTo(pv.x - ux * 0.6, pv.y - uy * 0.6);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        // a few fine streaks in slightly lighter and darker tones, so it reads as paint and not marker
+        if (r > 2.5) {
+          const nx = -uy;
+          const ny = ux;
+          const meander = (d: number, st: { u: number; ph: number }) => st.u + Math.sin(d * 0.021 + st.ph) * 0.15 + Math.sin(d * 0.058 + st.ph * 2) * 0.07;
+          for (let i = 0; i < STREAKS.length; i++) {
+            const st = STREAKS[i] as { u: number; k: number; w: number; ph: number };
+            const o0 = meander(run.dist - sl, st) * pv.r;
+            const o1 = meander(run.dist, st) * r;
+            ctx.lineWidth = Math.max(0.45, r * st.w);
+            ctx.strokeStyle = shade(color, st.k);
+            ctx.beginPath();
+            ctx.moveTo(pv.x + nx * o0 - ux * 1.1, pv.y + ny * o0 - uy * 1.1);
+            ctx.lineTo(x + nx * o1, y + ny * o1);
+            ctx.stroke();
+          }
+        }
         break;
       }
       case "flat": {
@@ -245,7 +312,7 @@ export class PaintEngine {
             run.prev[i] = null;
             return;
           }
-          ctx.globalAlpha = b.a;
+          // opaque, so overlapping joins don't compound into a woven pattern
           ctx.strokeStyle = b.color;
           ctx.fillStyle = b.color;
           if (last && Math.hypot(bx - last.x, by - last.y) < size * 1.4) {
@@ -261,7 +328,6 @@ export class PaintEngine {
           }
           run.prev[i] = { x: bx, y: by };
         });
-        ctx.globalAlpha = 1;
         break;
       }
       case "spray": {
