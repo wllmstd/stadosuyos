@@ -7,7 +7,7 @@ export default function Header() {
   return (
     <header className="header">
       <Link href="/" className="header__brand" aria-label={`${site.name}, home`}>
-        <Image src="/media/site/mark.png" alt="" width={32} height={32} priority />
+        <Image src="/media/site/logo.png" alt="" width={32} height={32} priority />
         <span className="label">{site.name}</span>
       </Link>
       <nav aria-label="Primary" className="header__nav">

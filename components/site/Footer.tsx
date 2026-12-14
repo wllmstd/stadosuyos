@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="footer tone-ink slant slant--last grain grain--dark on-dark">
       <div className="wrap footer__inner">
         <div className="footer__sig" data-r="chup">
-          <Image src="/media/site/mark.png" alt="" width={72} height={72} />
+          <Image src="/media/site/logo.png" alt="" width={72} height={72} />
           <p className="display footer__name">{site.name}</p>
         </div>
         <ul className="footer__links">
