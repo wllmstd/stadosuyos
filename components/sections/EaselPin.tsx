@@ -16,6 +16,9 @@ export default function EaselPin({ children, total }: { children: React.ReactNod
   const line = useRef<SVGPathElement>(null);
   const brush = useRef<SVGCircleElement>(null);
   const lenRef = useRef(0);
+  const cur = useRef(0); // where the brush is drawn right now (0..1 along the line)
+  const goal = useRef(0); // where scrolling says it should be
+  const glide = useRef(0);
   const updateRef = useRef<() => void>(() => undefined);
   const lastDims = useRef({ w: 0, h: 0 });
   const [ledge, setLedge] = useState<{ shape: BrushShape; w: number; h: number } | null>(null);
@@ -68,6 +71,30 @@ export default function EaselPin({ children, total }: { children: React.ReactNod
       }
     };
 
+    // the brush follows the scroll position with a little give, so it glides instead of jumping
+    const draw = (q: number) => {
+      const ln = line.current;
+      const len = lenRef.current;
+      if (!ln || !len) return;
+      ln.style.strokeDashoffset = String(len * (1 - q));
+      const pt = ln.getPointAtLength(len * q);
+      br.setAttribute("cx", pt.x.toFixed(1));
+      br.setAttribute("cy", pt.y.toFixed(1));
+      br.style.opacity = q < 0.995 && q > 0.001 ? "1" : "0";
+    };
+    const follow = () => {
+      glide.current = 0;
+      const d = goal.current - cur.current;
+      if (Math.abs(d) < 0.0004) {
+        cur.current = goal.current;
+        draw(cur.current);
+        return;
+      }
+      cur.current += d * 0.2;
+      draw(cur.current);
+      glide.current = requestAnimationFrame(follow);
+    };
+
     const update = () => {
       raf = 0;
       if (sec.dataset.pinned !== "1") return;
@@ -75,18 +102,15 @@ export default function EaselPin({ children, total }: { children: React.ReactNod
       const span = Math.max(1, r.height - window.innerHeight);
       const p = Math.min(1, Math.max(0, -r.top / span));
       tr.style.transform = `translate3d(${(-p * max).toFixed(1)}px,0,0)`;
-      // the brush rides just ahead of the visible edge, so the line is always being laid down in front of you
+      // The brush sweeps across the screen from left to right as you scroll: it starts near the left
+      // edge, and the line it lays down slides away with the cards behind it.
       const vw = window.innerWidth;
-      const q = Math.min(1, (p * max + vw * 0.86) / (max + vw));
-      const ln = line.current;
-      const len = lenRef.current;
-      if (ln && len) {
-        ln.style.strokeDashoffset = String(len * (1 - q));
-        const pt = ln.getPointAtLength(len * q);
-        br.setAttribute("cx", pt.x.toFixed(1));
-        br.setAttribute("cy", pt.y.toFixed(1));
-        br.style.opacity = q < 0.995 ? "1" : "0";
-      }
+      const xs = vw * (0.07 + 0.8 * p);
+      let q = (p * max + xs) / (max + vw);
+      const t = Math.min(1, Math.max(0, (p - 0.92) / 0.08));
+      q += (1 - q) * t * t * (3 - 2 * t); // finish the last stretch of the line as the track ends
+      goal.current = Math.min(1, Math.max(0, q));
+      if (!glide.current) glide.current = requestAnimationFrame(follow);
       const idx = Math.min(total, Math.max(1, Math.round(p * (total - 1)) + 1));
       if (idx !== lastIdx && counter.current) {
         lastIdx = idx;
@@ -115,6 +139,7 @@ export default function EaselPin({ children, total }: { children: React.ReactNod
       mq.removeEventListener("change", measure);
       ro.disconnect();
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(glide.current);
     };
   }, [total]);
 
@@ -126,6 +151,7 @@ export default function EaselPin({ children, total }: { children: React.ReactNod
     lenRef.current = len;
     ln.style.strokeDasharray = `${len} ${len + 10}`;
     updateRef.current();
+    cur.current = goal.current;
   }, [ledge]);
 
   return (

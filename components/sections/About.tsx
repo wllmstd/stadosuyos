@@ -1,28 +1,24 @@
-import Image from "next/image";
+import AboutPrints from "./AboutPrints";
 import { siteMedia } from "@/lib/content";
 import { availability, bio, site } from "@/lib/site";
 
-// Left and right prints sit behind; the third print is the centre of the stack.
+// The third print starts in the middle; tapping a side print swaps it with the middle one.
 const PRINTS = [
-  { key: "about-1", rot: -4, pos: "50% 50%", alt: "Stad in sunglasses and a patterned shirt, sitting under a beach umbrella" },
-  { key: "about-2", rot: 4, pos: "50% 50%", alt: "Stad smiling in glasses and a cream track jacket, a close selfie indoors" },
-  { key: "about-3", rot: -1, pos: "50% 50%", alt: "Stad on a rocky mountain ridge giving two thumbs up, green hills behind" },
+  { key: "about-1", slot: "left", alt: "Stad in sunglasses and a patterned shirt, sitting under a beach umbrella" },
+  { key: "about-2", slot: "right", alt: "Stad in tinted glasses and a plaid shirt, sitting on a rock under a tree" },
+  { key: "about-3", slot: "center", alt: "Stad on a rocky mountain ridge giving two thumbs up, green hills behind" },
 ] as const;
 
 export default function About() {
   return (
     <section id="about" className="about tone-sand slant grain" aria-labelledby="about-title">
       <div className="wrap about__grid">
-        <div className="prints" aria-label="Photos of Stad">
-          {PRINTS.map((p, i) => {
+        <AboutPrints
+          items={PRINTS.map((p) => {
             const m = siteMedia[p.key]!;
-            return (
-              <figure className="print" key={p.key} data-r="deal" style={{ ["--tilt" as string]: `${p.rot}deg`, ["--i" as string]: i, ["--k" as string]: i }}>
-                <Image src={m.src} alt={p.alt} width={m.w} height={m.h} sizes="(max-width: 900px) 70vw, 340px" placeholder="blur" blurDataURL={m.blur} style={{ objectPosition: p.pos }} />
-              </figure>
-            );
+            return { src: m.src, w: m.w, h: m.h, blur: m.blur, alt: p.alt, slot: p.slot };
           })}
-        </div>
+        />
         <div className="about__text">
           <p className="label" data-r="tag">About</p>
           <h2 className="display headline" id="about-title" data-r="chup">
