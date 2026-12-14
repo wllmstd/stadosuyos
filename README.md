@@ -27,7 +27,7 @@ Node 20.9 or newer.
 | `components/motion/` | `RevealObserver` and `Chars`, the whole reveal system |
 | `components/sections/` | Home sections |
 | `styles/motion.css` | Keyframes, easings and the `data-r` reveal vocabulary |
-| `lib/site.ts` | Your name, socials, nav, bio, education, disciplines |
+| `lib/site.ts` | Your name, socials, nav, bio, services, process, availability |
 | `content/projects/*.md` | Project copy and front matter (edit these) |
 | `content/media.generated.json` | Image list per project (paths, sizes, captions) |
 | `public/media/` | Optimised WebP images made from your zip (about 7 MB total) |
@@ -68,6 +68,24 @@ Body sections are `## Overview`, `## Key features` (a bullet list),
 2. Add an entry to that project's `images` list in `content/media.generated.json`:
    `{ "src": "/media/<slug>/07-new.webp", "w": 1440, "h": 900, "label": "Dashboard", "kind": "wide" }`
    (`kind` is `phone`, `wide` or `tall`; `blur` is optional.)
+
+## Interactive demos (projects 04 to 14)
+
+Projects 04 to 14 are clickable prototypes with a Web view and a Mobile view, not screenshots.
+
+| Where | What |
+| --- | --- |
+| `components/demo/projects/<slug>/` | One responsive React component per project (`index.tsx`) and its stylesheet |
+| `components/demo/registry.tsx` | Maps a slug to its demo, the address-bar text and the phone status-bar tone |
+| `lib/demos.ts` | The slugs that have a demo; the case page shows the demo instead of the cover for these |
+| `components/demo/DemoShell.tsx` | Browser and phone frames, Web/Mobile toggle, Reset, Full screen |
+| `components/demo/kit.tsx` | Shared helpers: toast, sheet, avatar, rings |
+
+All data in the demos is sample data. The original Figma screens sit in a collapsed "Original design files" drawer at the bottom of each case page. Home-page tile covers are `public/media/<slug>/cover-*.webp` and are listed under `demoCover` in `content/media.generated.json`. Media is cached for a year, so give a changed cover a new file name.
+
+## Freelance copy
+
+Positioning, services, working process and availability live in `lib/site.ts` (`site`, `disciplines`, `workflow`, `availability`, `bio`). The hero line is in `components/hero/Hero.tsx`.
 
 ## Contact form
 

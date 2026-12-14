@@ -5,10 +5,10 @@ title: "TeamApp"
 tagline: "Every system. One front door."
 niche: ui-ux
 kind: "Web app"
-role: "UI/UX"
+role: "UI/UX design and front-end prototype"
 team: "Team"
-status: "Prototype"
-stack: "Figma"
+status: "Interactive prototype"
+stack: "Figma, Next.js, TypeScript"
 cover: wide
 coverImages: 1
 plate: ink
@@ -35,3 +35,5 @@ A distributed team works across many tools and two time zones, so chat, tasks, m
 ## Outcome
 
 An eight-screen web design for a team workspace: dashboard, channels, a Kanban actions board, calendar, team directory with org chart, report templates and world clocks, plus a launcher that ties the team's products together. It shows how a remote team in Manila and Chicago can see priorities, people and time differences in one place.
+
+This case study is a fully clickable prototype for desktop and phone, rebuilt from the original design with sample data. Switch between the web and mobile views above and try the flows.

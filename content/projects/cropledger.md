@@ -5,9 +5,9 @@ title: "CropLedger"
 tagline: "Financial clarity for smart farm operations."
 niche: ui-ux
 kind: "Web app"
-role: "UI/UX designer"
-status: "Prototype"
-stack: "Figma"
+role: "UI/UX design and front-end prototype"
+status: "Interactive prototype"
+stack: "Figma, Next.js, TypeScript"
 cover: wide
 coverImages: 1
 plate: paper
@@ -34,3 +34,5 @@ Accounts receivable had to move from a manual workbook into a web tool without l
 ## Outcome
 
 A four-screen web design (sign in, sign up, AR and statements, AR input) that lets an accounting desk enter invoices in a familiar layout, see what is current or past due at a glance, and generate statements and exports.
+
+This case study is a fully clickable prototype for desktop and phone, rebuilt from the original design with sample data. Switch between the web and mobile views above and try the flows.

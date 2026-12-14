@@ -5,9 +5,9 @@ title: "Unite"
 tagline: "Two programs. One goal: no child hungry."
 niche: web-design
 kind: "Website"
-role: "UI/UX designer"
-status: "Prototype"
-stack: "Figma"
+role: "UI/UX design and front-end prototype"
+status: "Interactive prototype"
+stack: "Figma, Next.js, TypeScript"
 strip: true
 cover: wide
 coverImages: 1
@@ -35,3 +35,5 @@ A small nonprofit has to explain two programs, show its impact and move visitors
 ## Outcome
 
 A five-screen laptop website design (homepage, About Us, How to Help, Events, News) with one consistent look, where donating and volunteering can be reached from every page.
+
+This case study is a fully clickable prototype for desktop and phone, rebuilt from the original design with sample data. Switch between the web and mobile views above and try the flows.

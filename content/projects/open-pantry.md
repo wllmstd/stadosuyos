@@ -5,9 +5,9 @@ title: "Open Pantry"
 tagline: "No one should worry about their next meal."
 niche: web-design
 kind: "Website"
-role: "UI/UX designer"
-status: "Prototype"
-stack: "Figma"
+role: "UI/UX design and front-end prototype"
+status: "Interactive prototype"
+stack: "Figma, Next.js, TypeScript"
 cover: wide
 coverImages: 1
 plate: paper
@@ -34,3 +34,5 @@ The site has to tell a movement's story (a street cart, churches, volunteers), e
 ## Outcome
 
 A three-page website design (Home, About, Gallery) that presents Open Pantry as a community-driven, faith-rooted movement and keeps one clear call to action, Be Part of It, throughout.
+
+This case study is a fully clickable prototype for desktop and phone, rebuilt from the original design with sample data. Switch between the web and mobile views above and try the flows.

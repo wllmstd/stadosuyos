@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Chars from "@/components/motion/Chars";
 import Cover from "@/components/work/Cover";
+import DemoShell from "@/components/demo/DemoShell";
 import Gallery from "@/components/work/Gallery";
+import { hasDemo } from "@/lib/demos";
 import { getNeighbours, getProject, getProjects } from "@/lib/content";
 import { niches, site } from "@/lib/site";
 
@@ -17,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = getProject(slug);
   if (!p) return {};
   const description = `${p.tagline} ${p.overview[0] ?? ""}`.trim().slice(0, 200);
-  const cover = p.images[p.coverImages[0] ?? 0];
+  const cover = p.demoCover ?? p.images[p.coverImages[0] ?? 0];
   return {
     title: p.title,
     description,
@@ -90,9 +92,16 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
       <div className="case__cover">
         <div className="wrap">
-          <div className="case__coverbox" data-r="deal" style={{ ["--accent" as string]: p.accent }}>
-            <Cover project={p} sizes="(max-width: 1100px) 92vw, 1100px" priority />
-          </div>
+          {hasDemo(p.slug) ? (
+            <div data-r="deal" className="case__demo" style={{ ["--accent" as string]: p.accent }}>
+              <p className="label case__demolabel">Try it · {p.title} prototype</p>
+              <DemoShell slug={p.slug} title={p.title} />
+            </div>
+          ) : (
+            <div className="case__coverbox" data-r="deal" style={{ ["--accent" as string]: p.accent }}>
+              <Cover project={p} sizes="(max-width: 1100px) 92vw, 1100px" priority />
+            </div>
+          )}
         </div>
       </div>
       </div>
@@ -140,8 +149,35 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       </section>
 
       <div className="tone-sand slant grain gallery-wrap">
-        <Gallery project={p} />
+        {hasDemo(p.slug) ? (
+          <div className="wrap">
+            <details className="orig">
+              <summary className="orig__sum">
+                <span className="label">Original design files</span>
+                <span className="orig__t">{p.images.length} Figma {p.images.length === 1 ? "screen" : "screens"} this prototype was rebuilt from</span>
+                <span className="orig__chev" aria-hidden="true">+</span>
+              </summary>
+              <Gallery project={p} />
+            </details>
+          </div>
+        ) : (
+          <Gallery project={p} />
+        )}
       </div>
+
+      <section className="hire tone-blue grain grain--dark on-dark" aria-label="Work with me">
+        <div className="wrap hire__in">
+          <div>
+            <p className="label" data-r="tag">Work with me</p>
+            <h2 className="display headline" data-r="chup">Need something like this?</h2>
+            <p className="lede" data-r="chpop">I design and build websites, web apps and product interfaces for small businesses and startups. Tell me what you are making and I will reply within one business day.</p>
+          </div>
+          <div className="hire__cta" data-r="stamp">
+            <Link href="/#contact" className="btn btn--sand">Start a project <span aria-hidden="true">→</span></Link>
+            <a className="label ulink" href={`mailto:${site.email}?subject=${encodeURIComponent(`Project enquiry, saw ${p.title}`)}`}>{site.email}</a>
+          </div>
+        </div>
+      </section>
 
       <nav className="nextcase tone-ink slant slant--last grain grain--dark on-dark" aria-label="Next project">
         <div className="wrap nextcase__inner">

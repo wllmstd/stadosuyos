@@ -13,13 +13,13 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} · UI/UX, web design and development`, template: `%s · ${site.name}` },
+  title: { default: `${site.name} · Freelance web developer and UI/UX designer`, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: `${site.name} portfolio`,
   authors: [{ name: site.name }],
   alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: `${site.name} portfolio`, title: `${site.name} · UI/UX, web design and development`, description: site.description, url: "/" },
-  twitter: { card: "summary_large_image", title: `${site.name} · UI/UX, web design and development`, description: site.description },
+  openGraph: { type: "website", siteName: `${site.name} portfolio`, title: `${site.name} · Freelance web developer and UI/UX designer`, description: site.description, url: "/" },
+  twitter: { card: "summary_large_image", title: `${site.name} · Freelance web developer and UI/UX designer`, description: site.description },
 };
 
 export const viewport: Viewport = { themeColor: "#e7dfc6", width: "device-width", initialScale: 1 };

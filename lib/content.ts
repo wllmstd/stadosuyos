@@ -43,6 +43,7 @@ export interface Project {
   outcome: string[];
   images: MediaImage[];
   logo?: { src: string; w: number; h: number };
+  demoCover?: { src: string; w: number; h: number; blur?: string };
 }
 
 const NICHES = ["ui-ux", "web-design", "web-dev", "graphics"] as const;
@@ -161,6 +162,7 @@ export function getProjects(): Project[] {
         outcome: paragraphs(s["outcome"]),
         images: mm.images,
         logo: mm.logo,
+        demoCover: (mm as { demoCover?: Project["demoCover"] }).demoCover,
       };
     })
     .sort((a, b) => a.order - b.order);

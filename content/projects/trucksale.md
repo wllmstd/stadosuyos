@@ -5,9 +5,9 @@ title: "TruckSale"
 tagline: "Reliable Vehicles. Ready for the Road."
 niche: web-design
 kind: "Website"
-role: "UI/UX designer"
-status: "Prototype"
-stack: "Figma"
+role: "UI/UX design and front-end prototype"
+status: "Interactive prototype"
+stack: "Figma, Next.js, TypeScript"
 strip: true
 cover: wide
 coverImages: 1
@@ -34,3 +34,5 @@ Vehicle listings often lack confirmed details, and a marketplace should not inve
 ## Outcome
 
 A full marketplace homepage and a vehicle detail page that are ready for real inventory: company identity, contact details and available-unit counts are replaceable placeholders that can be swapped for live data.
+
+This case study is a fully clickable prototype for desktop and phone, rebuilt from the original design with sample data. Switch between the web and mobile views above and try the flows.

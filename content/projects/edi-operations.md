@@ -5,9 +5,9 @@ title: "EDI Operations"
 tagline: "A central workspace for monitoring, managing, and moving critical EDI traffic."
 niche: ui-ux
 kind: "Web app"
-role: "UI/UX designer"
-status: "Prototype"
-stack: "Figma"
+role: "UI/UX design and front-end prototype"
+status: "Interactive prototype"
+stack: "Figma, Next.js, TypeScript"
 cover: wide
 coverImages: 1
 plate: ink
@@ -34,3 +34,5 @@ EDI documents arrive continuously and each one must pass through the same five s
 ## Outcome
 
 A three-screen web prototype (sign in, home, EDI transactions) showing how a team could triage purchase orders, ship notices and invoices at a glance and act on problems from the same screen.
+
+This case study is a fully clickable prototype for desktop and phone, rebuilt from the original design with sample data. Switch between the web and mobile views above and try the flows.

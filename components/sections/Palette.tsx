@@ -1,4 +1,4 @@
-import { disciplines } from "@/lib/site";
+import { disciplines, workflow } from "@/lib/site";
 
 const TOOLS = [
   { label: "Design", items: ["Figma", "Prototyping", "Wireframing", "Visual design"] },
@@ -10,9 +10,9 @@ export default function Palette() {
   return (
     <section id="palette" className="palette tone-ink slant grain grain--dark on-dark" aria-labelledby="palette-title">
       <div className="wrap">
-        <p className="label" data-r="tag">What's on the palette</p>
+        <p className="label" data-r="tag">Services</p>
         <h2 className="display headline" id="palette-title" data-r="chup">
-          Four <span className="swipe" style={{ ["--swipe" as string]: "var(--cerulean)" }}>colours</span>, one hand
+          Design and build, <span className="swipe" style={{ ["--swipe" as string]: "var(--cerulean)" }}>end to end</span>
         </h2>
         <ul className="wells">
           {disciplines.map((d, i) => (
@@ -30,6 +30,17 @@ export default function Palette() {
             </li>
           ))}
         </ul>
+        <p className="label proc__label" data-r="tag">How we'll work together</p>
+        <ol className="proc">
+          {workflow.map((p, i) => (
+            <li key={p.n} className="proc__step" data-r="chpop" style={{ ["--i" as string]: i }}>
+              <span className="proc__rule" data-r="rule" style={{ ["--i" as string]: i }} />
+              <span className="proc__n display" aria-hidden="true">{p.n}</span>
+              <h3 className="proc__t">{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ol>
         <dl className="toolrows">
           {TOOLS.map((t, i) => (
             <div key={t.label} className="toolrow" data-r="chpop" style={{ ["--i" as string]: i }}>

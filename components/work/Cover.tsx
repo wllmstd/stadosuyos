@@ -3,6 +3,14 @@ import type { Project } from "@/lib/content";
 
 /** A project's thumbnail: three dealt phones for mobile work, a framed screen for the rest. */
 export default function Cover({ project, sizes, priority = false }: { project: Project; sizes: string; priority?: boolean }) {
+  if (project.demoCover) {
+    const c = project.demoCover;
+    return (
+      <div className="cover cover--demo" style={{ ["--accent" as string]: project.accent }}>
+        <Image src={c.src} alt={`${project.title} on desktop and phone`} fill sizes={sizes} placeholder={c.blur ? "blur" : "empty"} blurDataURL={c.blur} priority={priority} className="cover__img cover__img--demo" />
+      </div>
+    );
+  }
   const imgs = project.coverImages.map((i) => project.images[i]).filter((x): x is NonNullable<typeof x> => Boolean(x));
   const style = { ["--accent" as string]: project.accent };
   if (project.cover === "phones") {

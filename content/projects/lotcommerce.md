@@ -5,9 +5,9 @@ title: "LotCommerce"
 tagline: "Your Land, Your Legacy."
 niche: web-design
 kind: "Website"
-role: "UI/UX designer"
-status: "Prototype"
-stack: "Figma"
+role: "UI/UX design and front-end prototype"
+status: "Interactive prototype"
+stack: "Figma, Next.js, TypeScript"
 strip: true
 cover: wide
 coverImages: 1
@@ -34,3 +34,5 @@ Land listings are mostly photos, acreage and prices, and a brokerage needs them 
 ## Outcome
 
 A three-screen website design (homepage, listings, login) that gives a land brokerage a calm, editorial presence with clear paths to search listings, list a property or contact an agent.
+
+This case study is a fully clickable prototype for desktop and phone, rebuilt from the original design with sample data. Switch between the web and mobile views above and try the flows.

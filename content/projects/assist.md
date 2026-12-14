@@ -5,9 +5,9 @@ title: "Assist"
 tagline: "Assist · Open-model AI"
 niche: ui-ux
 kind: "Web and iOS app"
-role: "UI/UX designer"
-status: "Prototype"
-stack: "Figma"
+role: "UI/UX design and front-end prototype"
+status: "Interactive prototype"
+stack: "Figma, Next.js, TypeScript"
 cover: wide
 coverImages: 1
 plate: paper
@@ -34,3 +34,5 @@ An assistant that keeps working after you leave the app has to show progress wit
 ## Outcome
 
 Two presentation boards: Desk Assist on the web, and the iOS screens with a Dynamic Island specification drawn at iPhone 15/16 Pro size, including an in-context flow from leaving the app to the confirmed result.
+
+This case study is a fully clickable prototype for desktop and phone, rebuilt from the original design with sample data. Switch between the web and mobile views above and try the flows.

@@ -5,9 +5,9 @@ title: "TheKeeps"
 tagline: "Personalize This Gift"
 niche: ui-ux
 kind: "Mobile app"
-role: "UI/UX designer"
-status: "Prototype"
-stack: "Figma"
+role: "UI/UX design and front-end prototype"
+status: "Interactive prototype"
+stack: "Figma, Next.js, TypeScript"
 cover: phones
 coverImages: 1,2,3
 plate: paper
@@ -34,3 +34,5 @@ Personalized gifts need many choices, such as phone model, case style, color and
 ## Outcome
 
 A five-screen mobile flow from the store page to a phone case product detail and its options, with a shareable store link and a bundle offer.
+
+This case study is a fully clickable prototype for desktop and phone, rebuilt from the original design with sample data. Switch between the web and mobile views above and try the flows.

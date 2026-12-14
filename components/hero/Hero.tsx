@@ -2,7 +2,7 @@ import Chars from "@/components/motion/Chars";
 import PaintStage from "@/components/paint/PaintStage";
 import BrushStroke from "@/components/paint/BrushStroke";
 import { brushStroke, sampleCubics, type Pt } from "@/lib/brush";
-import { niches } from "@/lib/site";
+import { availability, niches } from "@/lib/site";
 
 const P = (x: number, y: number): Pt => ({ x, y });
 
@@ -30,7 +30,7 @@ export default function Hero() {
 
       <div className="hero__copy">
         <p className="label hero__eyebrow" data-r="tag" style={{ ["--d" as string]: "100ms" }}>
-          Portfolio · Iloilo City, PH
+          Freelance designer and developer · Iloilo City, PH
         </p>
         <h1 className="display hero__name">
           <span className="hero__line">
@@ -45,7 +45,7 @@ export default function Hero() {
           <BrushStroke id="sw-under" shape={SWOOSH_UNDER} color="var(--taupe)" extent={[-40, -30, 900, 130]} opacity={0.75} normalized />
         </svg>
         <p className="hero__sub" data-r="chpop" style={{ ["--d" as string]: "500ms" }}>
-          I design and build interfaces, websites and apps.
+          I design and build fast, clear websites and apps for small businesses and startups.
         </p>
         <ul className="hero__tags" aria-label="What I do">
           {niches
@@ -60,6 +60,11 @@ export default function Hero() {
           </li>
         </ul>
       </div>
+
+      <a href="#contact" className="hero__avail" data-r="settle" style={{ ["--d" as string]: "800ms" }}>
+        <i aria-hidden="true" />
+        <span>{availability.status}</span>
+      </a>
 
       <a href="#work" className="hero__cue label" data-r="settle" style={{ ["--d" as string]: "900ms" }}>
         <span>Work</span>

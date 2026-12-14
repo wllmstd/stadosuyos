@@ -5,9 +5,9 @@ title: "SafeSignal"
 tagline: "Emergency response for the Philippines communities."
 niche: ui-ux
 kind: "Mobile and web app"
-role: "UI/UX designer"
-status: "Prototype"
-stack: "Figma"
+role: "UI/UX design and front-end prototype"
+status: "Interactive prototype"
+stack: "Figma, Next.js, TypeScript"
 cover: wide
 coverImages: 8
 plate: paper
@@ -34,3 +34,5 @@ In an emergency people need the nearest help and a fast way to ask for it. Home 
 ## Outcome
 
 A complete mobile and web design (19 mobile and 16 web frames) of the SafeSignal flow: nearby alerts, hazard maps, evacuation centers, hotlines, safety guides, SOS and incident reporting.
+
+This case study is a fully clickable prototype for desktop and phone, rebuilt from the original design with sample data. Switch between the web and mobile views above and try the flows.

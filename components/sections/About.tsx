@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { siteMedia } from "@/lib/content";
-import { bio, education, site } from "@/lib/site";
+import { availability, bio, site } from "@/lib/site";
 
 const PRINTS = [
   { key: "about-1", rot: -3.5, pos: "50% 78%", alt: "Stad standing in a park by a white lighthouse" },
@@ -34,29 +34,13 @@ export default function About() {
           ))}
           <dl className="facts">
             <div data-r="chpop"><dt className="label">Based in</dt><dd>{site.location}</dd></div>
-            <div data-r="chpop" style={{ ["--i" as string]: 1 }}><dt className="label">Working across</dt><dd>UI/UX, web design, web development, graphics</dd></div>
-            <div data-r="chpop" style={{ ["--i" as string]: 2 }}><dt className="label">Say hello</dt><dd><a href={`mailto:${site.email}`} className="ulink">{site.email}</a></dd></div>
+            <div data-r="chpop" style={{ ["--i" as string]: 1 }}><dt className="label">Services</dt><dd>UI/UX design, web design, web development, branding</dd></div>
+            <div data-r="chpop" style={{ ["--i" as string]: 2 }}><dt className="label">Availability</dt><dd>{availability.status}. {availability.note}.</dd></div>
           </dl>
-          <a href="#contact" className="btn" data-r="stamp">Say hello <span aria-hidden="true">→</span></a>
+          <a href="#contact" className="btn" data-r="stamp">Start a project <span aria-hidden="true">→</span></a>
         </div>
       </div>
 
-      <div className="wrap log">
-        <p className="label" data-r="tag">Studio log</p>
-        <ol className="log__list">
-          {education.map((e, i) => (
-            <li key={e.n} className="log__item" data-r="chpop" style={{ ["--i" as string]: i }}>
-              <span className="log__rule" data-r="rule" style={{ ["--i" as string]: i }} />
-              <p className="log__n display" aria-hidden="true">{e.n}</p>
-              <div>
-                <p className="label">{e.level}</p>
-                <h3 className="log__school">{e.school}</h3>
-                {"detail" in e && <p className="log__detail">{e.detail}</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
     </section>
   );
 }

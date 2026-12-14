@@ -5,9 +5,9 @@ title: "WebStudio"
 tagline: "What should we build today?"
 niche: ui-ux
 kind: "Web app"
-role: "UI/UX designer"
-status: "Prototype"
-stack: "Figma"
+role: "UI/UX design and front-end prototype"
+status: "Interactive prototype"
+stack: "Figma, Next.js, TypeScript"
 cover: wide
 coverImages: 13
 plate: paper
@@ -34,3 +34,5 @@ The AI in this prototype is simulated, so the design had to show the whole journ
 ## Outcome
 
 A thirteen-screen web prototype covering sign in, the idea prompt, seven guided setup steps, brand materials, an editable brief and a design preview with an assistant, so the full idea-to-preview flow can be reviewed end to end.
+
+This case study is a fully clickable prototype for desktop and phone, rebuilt from the original design with sample data. Switch between the web and mobile views above and try the flows.
