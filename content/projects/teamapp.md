@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 3
 slug: teamapp
 title: "TeamApp"
 tagline: "Every system. One front door."

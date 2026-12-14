@@ -1,5 +1,5 @@
 ---
-order: 11
+order: 7
 slug: webstudio
 title: "WebStudio"
 tagline: "What should we build today?"

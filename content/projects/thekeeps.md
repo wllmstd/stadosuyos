@@ -1,5 +1,5 @@
 ---
-order: 14
+order: 10
 slug: thekeeps
 title: "TheKeeps"
 tagline: "Personalize This Gift"

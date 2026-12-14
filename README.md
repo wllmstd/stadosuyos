@@ -69,9 +69,9 @@ Body sections are `## Overview`, `## Key features` (a bullet list),
    `{ "src": "/media/<slug>/07-new.webp", "w": 1440, "h": 900, "label": "Dashboard", "kind": "wide" }`
    (`kind` is `phone`, `wide` or `tall`; `blur` is optional.)
 
-## Interactive demos (projects 04 to 14)
+## Interactive demos (projects 03 to 10)
 
-Projects 04 to 14 are clickable prototypes with a Web view and a Mobile view, not screenshots.
+Projects 03 to 10 are clickable prototypes with a Web view and a Mobile view, not screenshots.
 
 | Where | What |
 | --- | --- |
@@ -82,6 +82,10 @@ Projects 04 to 14 are clickable prototypes with a Web view and a Mobile view, no
 | `components/demo/kit.tsx` | Shared helpers: toast, sheet, avatar, rings |
 
 All data in the demos is sample data. The original Figma screens sit in a collapsed "Original design files" drawer at the bottom of each case page. Home-page tile covers are `public/media/<slug>/cover-*.webp` and are listed under `demoCover` in `content/media.generated.json`. Media is cached for a year, so give a changed cover a new file name.
+
+## The email you receive
+
+The branded message sent by the contact form is built in `lib/email.ts` (inline-styled tables, so it renders in Gmail and Outlook) and sent from `app/api/contact/route.ts`. Its logo and brush stroke are `public/email/logo.png` and `public/email/swoosh.png`. Both are loaded from your live site, so they appear once the site is deployed.
 
 ## Freelance copy
 

@@ -1,5 +1,5 @@
 ---
-order: 8
+order: 5
 slug: unite
 title: "Unite"
 tagline: "Two programs. One goal: no child hungry."

@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 4
 slug: cropledger
 title: "CropLedger"
 tagline: "Financial clarity for smart farm operations."

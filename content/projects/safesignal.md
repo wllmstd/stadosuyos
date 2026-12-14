@@ -1,5 +1,5 @@
 ---
-order: 13
+order: 9
 slug: safesignal
 title: "SafeSignal"
 tagline: "Emergency response for the Philippines communities."

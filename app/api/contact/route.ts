@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { Resend } from "resend";
+import { contactEmail } from "@/lib/email";
+import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
 
@@ -25,8 +27,6 @@ function limited(ip: string) {
   if (hits.size > 500) for (const [k, v] of hits) if (v.every((t) => now - t > WINDOW)) hits.delete(k);
   return list.length > MAX;
 }
-
-const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
 
 export async function POST(req: Request) {
   const origin = req.headers.get("origin");
@@ -68,12 +68,14 @@ export async function POST(req: Request) {
 
   try {
     const resend = new Resend(key);
+    const mail = contactEmail({ name, email, message, siteUrl: site.url });
     const { error } = await resend.emails.send({
       from,
       to,
       replyTo: email,
-      subject: `Portfolio message from ${oneLine(name)}`,
-      text: `From: ${oneLine(name)} <${email}>\n\n${message}\n`,
+      subject: mail.subject,
+      html: mail.html,
+      text: mail.text,
     });
     if (error) throw new Error(error.message);
     return NextResponse.json({ ok: true });

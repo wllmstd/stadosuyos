@@ -1,5 +1,5 @@
 ---
-order: 12
+order: 8
 slug: assist
 title: "Assist"
 tagline: "Assist · Open-model AI"

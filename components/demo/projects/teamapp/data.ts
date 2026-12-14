@@ -105,11 +105,11 @@ export const REPORTS = [
 
 export const SYSTEMS = [
   { name: "Produce ERP", sub: "AR, statements and reconciliation", slug: "cropledger", color: "#4B8B3B", data: [4, 6, 5, 8, 7, 9, 11] },
-  { name: "EDI Command Center", sub: "Orders, shipments and acknowledgements", slug: "edi-operations", color: "#3B82F6", data: [9, 7, 8, 6, 8, 5, 6] },
+  { name: "TruckSale", sub: "Inventory, quotes and financing", slug: "trucksale", color: "#E5322D", data: [9, 7, 8, 6, 8, 5, 6] },
   { name: "Assist", sub: "Open-model assistant for the team", slug: "assist", color: "#7C8CFF", data: [2, 3, 5, 4, 7, 8, 9] },
   { name: "SafeSignal", sub: "Alerts and incident reporting", slug: "safesignal", color: "#E5484D", data: [3, 3, 4, 3, 5, 4, 4] },
   { name: "WebStudio", sub: "From brief to site preview", slug: "webstudio", color: "#F0252F", data: [1, 2, 2, 4, 5, 6, 6] },
-  { name: "LotCommerce", sub: "Land listings and enquiries", slug: "lotcommerce", color: "#F5A332", data: [5, 5, 6, 7, 6, 8, 8] },
+  { name: "TheKeeps", sub: "Personalized gift storefront", slug: "thekeeps", color: "#F0508A", data: [5, 5, 6, 7, 6, 8, 8] },
 ];
 
 export const ACTIVITY = [

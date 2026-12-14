@@ -1,5 +1,5 @@
 ---
-order: 9
+order: 6
 slug: trucksale
 title: "TruckSale"
 tagline: "Reliable Vehicles. Ready for the Road."
