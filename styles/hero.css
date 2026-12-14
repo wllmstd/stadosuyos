@@ -49,24 +49,24 @@ html.loading .header { opacity: 0; animation: none; }
 .calm[aria-pressed="true"] .calm__dot { background: var(--alice); border-radius: 2px; }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; isolation: isolate; min-height: max(660px, 100svh); background: var(--sand); overflow: hidden; display: flex; align-items: flex-end; }
+.hero { --col-l: max(var(--gutter), calc((100% - 1440px) / 2 + var(--gutter))); --col-r: var(--col-l); --name-fs: var(--text-display); position: relative; isolation: isolate; min-height: max(660px, 100svh); background: var(--sand); overflow: hidden; display: flex; align-items: flex-end; }
 .hero__paper { position: absolute; inset: 0; z-index: 0; background: url(/media/site/paper.webp) center / cover; mix-blend-mode: multiply; opacity: 0.9; }
 .hero__copy { position: relative; z-index: 1; width: 100%; max-width: 1440px; margin-inline: auto; padding: clamp(104px, 17vh, 170px) var(--gutter) calc(var(--cut) + clamp(150px, 22vh, 210px)); pointer-events: none; }
 .hero__eyebrow { color: var(--taupe); margin-bottom: 18px; display: inline-block; }
-.hero__name { font-size: var(--text-display); color: var(--ink); position: relative; }
+.hero__name { font-size: var(--name-fs); color: var(--ink); position: relative; }
 .hero__line { display: block; }
 .hero__line--blue { color: var(--cerulean); }
 .hero__swoosh { display: block; width: min(60%, 640px); height: auto; aspect-ratio: 800 / 64; margin-top: clamp(6px, 1.2vw, 16px); overflow: visible; }
 @media (max-width: 700px) { .hero__swoosh { width: min(88%, 420px); } }
 .hero__sub { margin-top: clamp(12px, 2vw, 22px); font-size: clamp(17px, 2vw, 22px); max-width: 30ch; line-height: 1.35; font-weight: 500; }
 .hero__tags { list-style: none; margin: clamp(14px, 2vw, 22px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.hero__avail { position: absolute; z-index: 3; left: var(--gutter); top: clamp(76px, 11vh, 104px); display: inline-flex; gap: 9px; align-items: center; padding: 8px 14px 8px 12px; border-radius: 999px; background: color-mix(in oklab, var(--alice) 82%, transparent); box-shadow: 0 0 0 1.5px var(--ink); color: var(--ink); font-family: var(--f-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; transition: transform 0.25s var(--struck), background 0.2s; }
+.hero__avail { position: absolute; z-index: 3; left: var(--col-l); margin-left: calc(var(--name-fs) * 0.027 + 1.5px); top: clamp(76px, 11vh, 104px); display: inline-flex; gap: 9px; align-items: center; padding: 8px 14px 8px 12px; border-radius: 999px; background: color-mix(in oklab, var(--alice) 82%, transparent); box-shadow: 0 0 0 1.5px var(--ink); color: var(--ink); font-family: var(--f-mono); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; transition: transform 0.25s var(--struck), background 0.2s; }
 .hero__avail:hover { transform: translateY(-2px); background: var(--alice); }
 .hero__avail i { width: 9px; height: 9px; border-radius: 50%; background: #1f9d62; box-shadow: 0 0 0 0 #1f9d6288; animation: avail 2.2s infinite; }
 @keyframes avail { 70% { box-shadow: 0 0 0 9px transparent; } }
 html[data-calm="1"] .hero__avail i { animation: none; }
 @media (max-width: 520px) { .hero__avail { padding: 6px 11px 6px 10px; letter-spacing: 0.08em; font-size: 11px; } }
-.hero__cue { position: absolute; z-index: 3; right: var(--gutter); top: clamp(76px, 11vh, 104px); display: inline-flex; gap: 8px; align-items: center; color: var(--ink); padding: 8px 2px; }
+.hero__cue { position: absolute; z-index: 3; right: var(--col-r); top: clamp(76px, 11vh, 104px); display: inline-flex; gap: 8px; align-items: center; color: var(--ink); padding: 8px 2px; }
 .hero__cue i { font-style: normal; display: inline-block; animation: nudge 1.4s var(--ease) infinite; transform-origin: center; }
 .hero__cue:hover { color: var(--cerulean); }
 
@@ -112,7 +112,7 @@ html[data-calm="1"] .hero__avail i { animation: none; }
 @media (max-width: 760px) { .tray__count { display: none; } }
 
 @media (max-width: 700px) {
-  .hero__name { font-size: clamp(92px, 29vw, 140px); }
+  .hero { --name-fs: clamp(92px, 29vw, 140px); }
   .paint__hint { bottom: auto; top: 24%; }
   .paint__hint::after { display: none; }
   .hero__copy { padding-bottom: calc(var(--cut) + 190px); }

@@ -12,6 +12,5 @@ export const demos: Record<string, { Demo: ComponentType<DemoProps>; url: string
   webstudio: { Demo: load(() => import("./projects/webstudio")), url: "studio.webstudio.app" },
   assist: { Demo: load(() => import("./projects/assist")), url: "desk.assist.app" },
   safesignal: { Demo: load(() => import("./projects/safesignal")), url: "app.safesignal.ph" },
-  thekeeps: { Demo: load(() => import("./projects/thekeeps")), url: "thekeeps.shop/ellie", status: "light" },
   teamapp: { Demo: load(() => import("./projects/teamapp")), url: "app.teamapp.co" },
 };

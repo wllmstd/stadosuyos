@@ -195,7 +195,7 @@
 .ta-plan__row b { font: 600 11.5px var(--mono); text-align: right; } .is-ok { color: #7debc4; } .is-no { color: #ff8b92; }
 
 /* systems */
-.ta-sys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .ta-sys.is-m { grid-template-columns: 1fr; }
+.ta-sys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .ta-sys.is-m { grid-template-columns: 1fr; } .ta-sys:not(.is-m) .ta-syst:last-child:nth-child(3n+2) { grid-column: span 2; }
 .ta-syst { display: grid; gap: 8px; } .ta-syst:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.22); }
 .ta-syst__h { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; } .ta-syst__h i { width: 10px; height: 10px; border-radius: 3px; } .ta-syst__h svg { margin-left: auto; color: var(--mut); }
 .ta-syst small { color: var(--mut); } .ta-syst__f { display: flex; gap: 8px; align-items: center; font-size: 12px; color: #aab5ca; margin-top: 4px; }

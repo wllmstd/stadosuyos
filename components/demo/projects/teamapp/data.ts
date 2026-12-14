@@ -109,7 +109,6 @@ export const SYSTEMS = [
   { name: "Assist", sub: "Open-model assistant for the team", slug: "assist", color: "#7C8CFF", data: [2, 3, 5, 4, 7, 8, 9] },
   { name: "SafeSignal", sub: "Alerts and incident reporting", slug: "safesignal", color: "#E5484D", data: [3, 3, 4, 3, 5, 4, 4] },
   { name: "WebStudio", sub: "From brief to site preview", slug: "webstudio", color: "#F0252F", data: [1, 2, 2, 4, 5, 6, 6] },
-  { name: "TheKeeps", sub: "Personalized gift storefront", slug: "thekeeps", color: "#F0508A", data: [5, 5, 6, 7, 6, 8, 8] },
 ];
 
 export const ACTIVITY = [
