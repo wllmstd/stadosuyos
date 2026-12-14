@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "../styles/base.css";
+@import "../styles/motion.css";
+@import "../styles/hero.css";
+@import "../styles/sections.css";
+@import "../styles/case.css";

@@ -1,0 +1,62 @@
+/* Motion vocabulary: short, tactile, struck rather than floaty. 0.1 to 0.5s. */
+@keyframes stampin { 0% { opacity: 0; transform: scale(1.5); } 30% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
+@keyframes stamp { from { opacity: 0; transform: rotate(-9deg) scale(1.9); } 40% { opacity: 1; } to { opacity: 1; transform: rotate(-3deg) scale(1); } }
+@keyframes tagin { from { opacity: 0; } to { opacity: 1; } }
+@keyframes deal { from { opacity: 0; transform: translateY(var(--away, 48px)) rotate(var(--tilt-from, 3deg)); } to { opacity: 1; transform: translateY(0) rotate(var(--tilt, 0deg)); } }
+@keyframes undeal { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(calc(var(--away, 48px) * -1)) rotate(-2.5deg); } }
+@keyframes rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rule-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes swipe { from { transform: scaleX(0) skewX(-7deg); } to { transform: scaleX(1) skewX(-7deg); } }
+@keyframes write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes typeon { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes chup { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes chpop { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes tug { 0%, 100% { transform: scaleY(1); } 40% { transform: scaleY(0.45); } }
+@keyframes tick { from { transform: translateY(-2px); } to { transform: none; } }
+@keyframes nudge { 0%, 100% { transform: none; } 50% { transform: translateX(4px); } }
+@keyframes settle { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+
+/* Reveal system. Pieces are visible until JS says otherwise (html.js). */
+html.js [data-r]:not(.is-in) { opacity: 0; }
+html.js [data-r="rule"]:not(.is-in) { opacity: 1; transform: scaleX(0); }
+html.js [data-r="write"]:not(.is-in) { opacity: 1; }
+html.js [data-r="write"]:not(.is-in) path { stroke-dashoffset: 1; }
+[data-r].is-in { animation-fill-mode: both; animation-delay: calc(var(--i, 0) * 36ms + var(--d, 0ms)); }
+[data-r="chup"].is-in { animation: chup 0.5s var(--ease) both; animation-delay: calc(var(--i, 0) * 36ms + var(--d, 0ms)); }
+[data-r="chpop"].is-in { animation: chpop 0.4s var(--ease) both; animation-delay: calc(var(--i, 0) * 36ms + var(--d, 0ms)); }
+[data-r="deal"].is-in { animation: deal 0.34s var(--dealt) both; animation-delay: calc(var(--i, 0) * 70ms + var(--d, 0ms)); }
+[data-r="stamp"].is-in { animation: stampin 0.2s var(--struck) both; animation-delay: calc(0.14s + var(--i, 0) * 60ms); }
+[data-r="tag"].is-in { animation: tagin 0.22s steps(3, end) both; animation-delay: calc(var(--i, 0) * 60ms + var(--d, 0ms)); }
+[data-r="rule"] { transform-origin: left center; }
+[data-r="rule"].is-in { animation: rule 0.46s var(--struck) both; animation-delay: calc(var(--i, 0) * 36ms + var(--d, 0ms)); }
+[data-r="type"].is-in { animation: typeon 0.5s steps(14, end) both; animation-delay: var(--d, 0ms); }
+[data-r="write"].is-in path { animation: write 0.9s var(--ease) both; animation-delay: var(--d, 0ms); }
+[data-r="settle"].is-in { animation: settle 0.4s var(--ease) both; animation-delay: var(--d, 0ms); }
+
+/* Highlighter swipe behind a word */
+.swipe { position: relative; display: inline-block; z-index: 0; }
+.swipe::before {
+  content: ""; position: absolute; z-index: -1; left: -0.12em; right: -0.12em; top: 8%; bottom: 4%;
+  background: var(--swipe, var(--cerulean)); transform-origin: left; transform: scaleX(0) skewX(-7deg);
+}
+.is-in .swipe::before, .swipe.is-in::before { animation: swipe 0.3s var(--struck) 0.25s both; }
+html:not(.js) .swipe::before { transform: scaleX(1) skewX(-7deg); }
+
+/* Split headline characters */
+.chars { display: inline-block; }
+.chars > span { display: inline-block; }
+html.js .chars:not(.is-in) > span { opacity: 0; }
+.chars.is-in > span { animation: chup 0.5s var(--ease) both; animation-delay: calc(var(--i) * 36ms + var(--d, 0ms)); }
+
+/* Calm mode: the page still works, nothing moves. */
+html[data-calm="1"] *, html[data-calm="1"] *::before, html[data-calm="1"] *::after {
+  animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+}
+html[data-calm="1"] [data-r], html[data-calm="1"] .chars > span { opacity: 1 !important; transform: none !important; }
+html[data-calm="1"] [data-r="write"] path { stroke-dashoffset: 0 !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+.chars .word { display: inline-block; white-space: nowrap; }

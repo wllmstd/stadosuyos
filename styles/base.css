@@ -1,0 +1,145 @@
+/* Tokens. Palette is the five brand colours; everything else is a mix of them. */
+:root {
+  --ink: #131b23;
+  --cerulean: #2274a5;
+  --sand: #e7dfc6;
+  --alice: #e9f1f7;
+  --taupe: #816c61;
+
+  --field: var(--cerulean);
+  --field-deep: color-mix(in oklab, var(--cerulean) 80%, var(--ink));
+  --card: color-mix(in oklab, var(--sand) 52%, white);
+  --line: var(--sand);
+  --muted: color-mix(in oklab, var(--ink) 62%, var(--sand));
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --struck: cubic-bezier(0.16, 1, 0.3, 1);
+  --dealt: cubic-bezier(0.2, 0.85, 0.25, 1.12);
+
+  --gutter: clamp(16px, 4vw, 32px);
+  --radius: 14px;
+  --control: 48px;
+  --cut: clamp(24px, 5vw, 72px);
+
+  --text-display: clamp(64px, 17vw, 176px);
+  --text-headline: clamp(40px, 5.6vw, 96px);
+  --text-title: clamp(34px, 6vw, 56px);
+  --text-label: 12px;
+  --text-note: 10px;
+
+  --f-display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --f-body: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-cerulean: var(--cerulean);
+  --color-sand: var(--sand);
+  --color-alice: var(--alice);
+  --color-taupe: var(--taupe);
+}
+
+html {
+  background: var(--ink);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+body {
+  margin: 0;
+  background: var(--sand);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+::selection { background: var(--cerulean); color: var(--sand); }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+h1, h2, h3, h4, p { margin: 0; }
+
+.display {
+  font-family: var(--f-display);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.label {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: var(--text-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.note { font-family: var(--f-mono); font-size: var(--text-note); letter-spacing: 0.14em; text-transform: uppercase; }
+.wrap { padding-inline: var(--gutter); max-width: 1440px; margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+:focus-visible { outline: 3px solid var(--cerulean); outline-offset: 3px; border-radius: 4px; }
+.on-dark :focus-visible, .dark :focus-visible { outline-color: var(--sand); }
+
+/* Buttons */
+.btn {
+  --bg: var(--ink); --fg: var(--sand);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
+  min-height: var(--control); padding: 0 22px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-mono); font-weight: 500; font-size: var(--text-label);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  transition: transform 0.2s var(--struck), background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.btn:hover { transform: translateY(-2px) rotate(-0.6deg); }
+.btn:active { transform: translateY(1px) scale(0.98); }
+.btn--sand { --bg: var(--sand); --fg: var(--ink); }
+.btn--blue { --bg: var(--cerulean); --fg: var(--alice); }
+.btn--ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.btn[disabled] { opacity: 0.55; cursor: progress; }
+
+/* Slanted edges over a paper grain, the way each section meets the next */
+.slant {
+  position: relative;
+  clip-path: polygon(0 var(--cut), 100% 0, 100% calc(100% - var(--cut)), 0 100%);
+  margin-block: calc(var(--cut) * -1);
+  padding-block: calc(var(--cut) * 1.6 + clamp(28px, 4.5vw, 64px));
+}
+.slant--first { clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); margin-bottom: 0; padding-bottom: clamp(60px, 10vw, 140px); }
+.slant--last { clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); margin-bottom: 0; }
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: url(/media/site/paper.webp) center / 1100px auto; mix-blend-mode: multiply; opacity: 0.35;
+}
+.grain--dark::after { mix-blend-mode: soft-light; opacity: 0.26; }
+.grain > * { position: relative; z-index: 1; }
+
+.tone-sand { background: var(--sand); color: var(--ink); }
+.tone-blue { background: var(--field); color: var(--sand); }
+.tone-ink { background: var(--ink); color: var(--sand); }
+.tone-alice { background: var(--alice); color: var(--ink); }
+
+/* Skip link */
+.skip { position: fixed; left: 12px; top: -80px; z-index: 100; background: var(--ink); color: var(--sand); padding: 12px 16px; border-radius: 10px; }
+.skip:focus { top: 12px; }
+
+/* Tags (stepped, retro) */
+.tag {
+  display: inline-block; padding: 6px 10px; border-radius: 6px;
+  background: var(--ink); color: var(--sand);
+  font-family: var(--f-mono); font-size: var(--text-label); font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.tag--sand { background: var(--sand); color: var(--ink); }
+.tag--line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+:root { --taupe-ink: color-mix(in oklab, var(--taupe) 60%, var(--ink)); }
+.headline { font-size: var(--text-headline); line-height: 0.86; margin-top: 12px; }
+.label + .headline { margin-top: 14px; }
+.lede { font-size: clamp(17px, 1.6vw, 20px); max-width: 46ch; margin-top: 18px; line-height: 1.5; }
+.ulink { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ulink:hover { text-decoration-color: var(--cerulean); }

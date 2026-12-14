@@ -1,0 +1,32 @@
+import { site } from "@/lib/site";
+import ContactForm from "./ContactForm";
+
+export default function Contact() {
+  return (
+    <section id="contact" className="contact tone-blue slant grain grain--dark on-dark" aria-labelledby="contact-title">
+      <div className="wrap contact__grid">
+        <div>
+          <p className="label" data-r="tag">Contact</p>
+          <h2 className="display headline contact__title" id="contact-title">
+            <span className="chars-line" data-r="chup">Let's make</span>
+            <span className="chars-line" data-r="chup" style={{ ["--d" as string]: "120ms" }}>something.</span>
+          </h2>
+          <p className="lede" data-r="chpop" style={{ ["--d" as string]: "240ms" }}>
+            Got a project, a role or a blank page? Tell me about it.
+          </p>
+          <ul className="contact__links">
+            {site.socials.map((s, i) => (
+              <li key={s.href} data-r="chpop" style={{ ["--i" as string]: i }}>
+                <a className="label ulink" href={s.href} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>
+              </li>
+            ))}
+          </ul>
+          <p className="note contact__loc">{site.location}</p>
+        </div>
+        <div className="contact__card" data-r="deal">
+          <ContactForm />
+        </div>
+      </div>
+    </section>
+  );
+}
