@@ -2,10 +2,11 @@ import Image from "next/image";
 import { siteMedia } from "@/lib/content";
 import { availability, bio, site } from "@/lib/site";
 
+// Left and right prints sit behind; the third print is the centre of the stack.
 const PRINTS = [
-  { key: "about-1", rot: -3.5, pos: "50% 78%", alt: "Stad standing in a park by a white lighthouse" },
-  { key: "about-2", rot: 3, pos: "50% 40%", alt: "Stad in sunglasses, a selfie under a tall tree" },
-  { key: "about-3", rot: -1.5, pos: "50% 70%", alt: "Stad sitting on a large rock under trees" },
+  { key: "about-1", rot: -4, pos: "50% 50%", alt: "Stad in sunglasses and a patterned shirt, sitting under a beach umbrella" },
+  { key: "about-2", rot: 4, pos: "50% 50%", alt: "Stad smiling in glasses and a cream track jacket, a close selfie indoors" },
+  { key: "about-3", rot: -1, pos: "50% 50%", alt: "Stad on a rocky mountain ridge giving two thumbs up, green hills behind" },
 ] as const;
 
 export default function About() {

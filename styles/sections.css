@@ -96,14 +96,16 @@ a:hover > .cover--phones .phone:nth-child(1), .tile__link:hover .phone:nth-child
 .about { padding-bottom: calc(var(--cut) * 1.6 + clamp(28px, 4.5vw, 64px)); }
 .about__grid { display: grid; gap: clamp(32px, 6vw, 80px); align-items: center; }
 @media (min-width: 900px) { .about__grid { grid-template-columns: 0.9fr 1.1fr; } }
-.prints { position: relative; width: min(100%, 460px); aspect-ratio: 1 / 1.08; margin-inline: auto; }
-.print { position: absolute; margin: 0; width: 62%; padding: 9px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1.5px var(--ink), 0 20px 30px -14px rgba(19, 27, 35, 0.5); transform: rotate(var(--tilt, 0deg)); transition: transform 0.35s var(--dealt); }
+.prints { position: relative; width: min(100%, 500px); aspect-ratio: 1 / 0.86; margin-inline: auto; }
+.print { position: absolute; margin: 0; width: 42%; padding: 8px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1.5px var(--ink), 0 20px 30px -14px rgba(19, 27, 35, 0.5); transform: rotate(var(--tilt, 0deg)); transition: transform 0.35s var(--dealt); }
 .print img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; }
-.print:nth-child(1) { left: 0; top: 0; z-index: 1; }
-.print:nth-child(2) { right: 0; top: 18%; z-index: 2; }
-.print:nth-child(3) { left: 14%; bottom: 0; z-index: 3; width: 56%; }
-.prints:hover .print:nth-child(1) { transform: rotate(-6deg) translate(-4%, -2%); }
-.prints:hover .print:nth-child(2) { transform: rotate(6deg) translate(4%, 0); }
+/* two prints flank a larger one that sits on top, in the middle */
+.print:nth-child(1) { left: 0; top: 15%; z-index: 1; }
+.print:nth-child(2) { right: 0; top: 9%; z-index: 2; }
+.print:nth-child(3) { left: 50%; top: 0; z-index: 3; width: 52%; margin-left: -26%; padding: 10px; }
+.prints:hover .print:nth-child(1) { transform: rotate(-7deg) translate(-5%, 1%); }
+.prints:hover .print:nth-child(2) { transform: rotate(7deg) translate(5%, 1%); }
+.prints:hover .print:nth-child(3) { transform: rotate(0deg) translateY(-1.5%); }
 
 .facts { margin: 30px 0; display: grid; gap: 0; max-width: 560px; }
 .facts > div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 12px 0; border-top: 2px solid var(--ink); }
