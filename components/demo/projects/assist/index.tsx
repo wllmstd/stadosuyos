@@ -71,7 +71,7 @@ export default function Assist({ mode }: DemoProps) {
     </form>
   );
   const Chat = (
-    <div className="as-chat"><div className="as-log d-scroll">{msgs.map((m, i) => <div key={i} className={cx("as-msg", m.me && "is-me")}>{!m.me && <span className="as-bot"><Image loading="eager" src="/media/assist/logo.webp" alt="" width={117} height={113} unoptimized /></span>}<div><p>{m.t}</p>{m.card && <div className="as-card"><b><FileText size={14} />{m.card.title}</b><ul>{m.card.lines.map((l) => <li key={l}>{l}</li>)}</ul><div><button onClick={() => setView("files")}>Open</button><button>Copy</button></div></div>}</div></div>)}{typing && <div className="as-msg"><span className="as-bot"><Image loading="eager" src="/media/assist/logo.webp" alt="" width={117} height={113} unoptimized /></span><p className="as-typing"><i /><i /><i /></p></div>}<div ref={end} /></div>
+    <div className="as-chat"><div className="as-log d-scroll">{msgs.map((m, i) => <div key={i} className={cx("as-msg", m.me && "is-me")}>{!m.me && <span className="as-bot"><Image loading="eager" src="/media/assist/mark.svg" alt="" width={64} height={64} unoptimized /></span>}<div><p>{m.t}</p>{m.card && <div className="as-card"><b><FileText size={14} />{m.card.title}</b><ul>{m.card.lines.map((l) => <li key={l}>{l}</li>)}</ul><div><button onClick={() => setView("files")}>Open</button><button>Copy</button></div></div>}</div></div>)}{typing && <div className="as-msg"><span className="as-bot"><Image loading="eager" src="/media/assist/mark.svg" alt="" width={64} height={64} unoptimized /></span><p className="as-typing"><i /><i /><i /></p></div>}<div ref={end} /></div>
       <div className="as-sugg">{["Draft the weekly update", "Schedule a catch-up with Priya", "Summarise my notes", "Add a task to call the vendor"].map((s) => <button key={s} onClick={() => send(s)}>{s}</button>)}</div>{Composer}</div>
   );
   const TaskList = ({ compact }: { compact?: boolean }) => (
@@ -86,10 +86,10 @@ export default function Assist({ mode }: DemoProps) {
       <div className="da as" data-mode="mobile">
         <div className={cx("as-isl", `is-${isl}`)} onClick={toggleIsl} role={isl === "working" || isl === "expanded" ? "button" : undefined} aria-label="Live activity">
           {isl === "listening" && <div className="as-isl__listen"><div className="as-wave as-wave--sm">{WAVE.slice(0, 16).map((i) => <i key={i} style={{ animationDelay: `${i * 60}ms` }} />)}</div><span>Hey Assist</span></div>}
-          {(isl === "working" || isl === "expanded") && job && <><div className="as-isl__row"><Image loading="eager" src="/media/assist/logo.webp" alt="" width={117} height={113} unoptimized /><span>{isl === "working" ? job.title : "Assist is working"}</span><b>{job.p}%</b></div>{isl === "expanded" && <div className="as-isl__more"><p>{job.title}</p><div className="as-bar"><i style={{ width: `${job.p}%` }} /></div><div className="as-isl__btns"><button onClick={(e) => { e.stopPropagation(); setJob(null); setIsl("idle"); }}>Stop</button><button onClick={(e) => { e.stopPropagation(); setIsl("working"); }}>Hide</button></div></div>}</>}
+          {(isl === "working" || isl === "expanded") && job && <><div className="as-isl__row"><Image loading="eager" src="/media/assist/mark.svg" alt="" width={64} height={64} unoptimized /><span>{isl === "working" ? job.title : "Assist is working"}</span><b>{job.p}%</b></div>{isl === "expanded" && <div className="as-isl__more"><p>{job.title}</p><div className="as-bar"><i style={{ width: `${job.p}%` }} /></div><div className="as-isl__btns"><button onClick={(e) => { e.stopPropagation(); setJob(null); setIsl("idle"); }}>Stop</button><button onClick={(e) => { e.stopPropagation(); setIsl("working"); }}>Hide</button></div></div>}</>}
           {isl === "done" && <div className="as-isl__row"><Check size={16} /><span>Done</span></div>}
         </div>
-        <header className="as-mh"><Image loading="eager" src="/media/assist/logo.webp" alt="Assist" width={117} height={113} unoptimized /><div><b>Assist</b><small>{job ? "Working on a task" : "Ready"}</small></div><button className="as-hey" onClick={heyAssist} disabled={hey}><Sparkles size={14} />Hey Assist</button></header>
+        <header className="as-mh"><Image loading="eager" src="/media/assist/mark.svg" alt="Assist" width={64} height={64} unoptimized /><div><b>Assist</b><small>{job ? "Working on a task" : "Ready"}</small></div><button className="as-hey" onClick={heyAssist} disabled={hey}><Sparkles size={14} />Hey Assist</button></header>
         <main className="as-mmain">{body(view)}</main>
         {hey && <div className="as-heycard"><div className="as-wave as-wave--sm">{WAVE.slice(0, 14).map((i) => <i key={i} style={{ animationDelay: `${i * 70}ms` }} />)}</div><p>“What’s my next meeting?”</p></div>}
         <nav className="as-tabs">{tabs.map(([id, l, I]) => <button key={id} className={cx(view === id && "is-on")} onClick={() => setView(id)}><I size={20} /><span>{l}</span></button>)}</nav>
@@ -99,7 +99,7 @@ export default function Assist({ mode }: DemoProps) {
 
   return (
     <div className="da as" data-mode="web">
-      <aside className="as-side"><Image loading="eager" className="as-side__logo" src="/media/assist/logo.webp" alt="Desk Assist" width={117} height={113} unoptimized /><b className="as-side__name">Desk Assist</b>
+      <aside className="as-side"><Image loading="eager" className="as-side__logo" src="/media/assist/mark.svg" alt="Desk Assist" width={64} height={64} unoptimized /><b className="as-side__name">Desk Assist</b>
         <nav>{NAV.map(([id, l, I]) => <button key={id} className={cx(view === id && "is-on")} onClick={() => setView(id)}><I size={17} />{l}</button>)}</nav>
         <div className="as-side__st"><i className={cx(job && "is-live")} />{job ? `Working: ${job.title} ${job.p}%` : "Assist is idle"}</div></aside>
       <section className="as-main">

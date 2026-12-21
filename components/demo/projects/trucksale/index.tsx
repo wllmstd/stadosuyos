@@ -60,7 +60,7 @@ export default function TruckSale({ mode }: DemoProps) {
       <div className="ts-scroll d-scroll" ref={scroll}>
         <div className="ts-util">Interactive prototype. Sample inventory. <a>{" "}(555) 010-0148</a></div>
         <header className="ts-head">
-          <button onClick={() => go("home")} aria-label="TruckSale home"><Image loading="eager" src="/media/trucksale/logo.webp" alt="TruckSale" width={278} height={158} unoptimized /></button>
+          <button onClick={() => go("home")} aria-label="TruckSale home"><Image loading="eager" src="/media/trucksale/logo.svg" alt="TruckSale" width={274} height={64} unoptimized /></button>
           {!mobile && <nav aria-label="Primary">{NAV.map(([p, l]) => <button key={p} className={cx((page === p || (p === "inventory" && page === "detail")) && "is-on")} onClick={() => { if (p === "inventory") reset(); go(p); }}>{l}</button>)}</nav>}
           {!mobile && <button className="ts-btn ts-btn--red" onClick={() => go("contact")}><Phone size={15} />Get a quote</button>}
           {mobile && <button className="ts-burger" onClick={() => setMenu((m) => !m)} aria-label="Menu" aria-expanded={menu}>{menu ? <X size={20} /> : <Menu size={20} />}</button>}
@@ -99,7 +99,7 @@ export default function TruckSale({ mode }: DemoProps) {
             <ContactForm say={say} /></section>
         )}
 
-        <footer className="ts-foot"><div className="ts-wrap ts-foot__in"><div><Image loading="eager" src="/media/trucksale/logo.webp" alt="TruckSale" width={278} height={158} unoptimized /><p>Prototype dealership with sample inventory. Company details are placeholders.</p></div><div><h4>Shop</h4>{KINDS.map((k) => <button key={k} onClick={() => { reset(); setKind(k); go("inventory"); }}>{k}</button>)}</div><div><h4>Company</h4>{NAV.map(([p, l]) => <button key={p} onClick={() => go(p)}>{l}</button>)}</div></div><p className="ts-fine">© 2026 TruckSale. Sample content.</p></footer>
+        <footer className="ts-foot"><div className="ts-wrap ts-foot__in"><div><Image loading="eager" src="/media/trucksale/logo-dark.svg" alt="TruckSale" width={274} height={64} unoptimized /><p>Prototype dealership with sample inventory. Company details are placeholders.</p></div><div><h4>Shop</h4>{KINDS.map((k) => <button key={k} onClick={() => { reset(); setKind(k); go("inventory"); }}>{k}</button>)}</div><div><h4>Company</h4>{NAV.map(([p, l]) => <button key={p} onClick={() => go(p)}>{l}</button>)}</div></div><p className="ts-fine">© 2026 TruckSale. Sample content.</p></footer>
       </div>
       {toast}
     </div>

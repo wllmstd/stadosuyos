@@ -54,7 +54,7 @@ export default function TeamApp({ mode }: DemoProps) {
     <div className="da ta" data-mode={mode}>
       {!mobile && (
         <aside className="ta-side-nav">
-          <button className="ta-logo" onClick={() => go("home")} aria-label="TeamApp home"><Image loading="eager" src="/media/teamapp/logo.webp" alt="TeamApp" width={243} height={168} unoptimized /></button>
+          <button className="ta-logo" onClick={() => go("home")} aria-label="TeamApp home"><Image loading="eager" src="/media/teamapp/logo-dark.svg" alt="TeamApp" width={260} height={64} unoptimized /></button>
           <nav aria-label="Primary">
             {NAV.map((n) => (
               <button key={n.id} className={cx("ta-nav", view === n.id && "is-on")} aria-current={view === n.id ? "page" : undefined} onClick={() => go(n.id)}>
@@ -68,7 +68,7 @@ export default function TeamApp({ mode }: DemoProps) {
       )}
       <div className="ta-main">
         <header className="ta-top">
-          {mobile ? <Image loading="eager" className="ta-top__logo" src="/media/teamapp/logo.webp" alt="TeamApp" width={243} height={168} unoptimized /> : null}
+          {mobile ? <Image loading="eager" className="ta-top__logo" src="/media/teamapp/logo-dark.svg" alt="TeamApp" width={260} height={64} unoptimized /> : null}
           <button className="ta-searchbtn" onClick={() => setPal(true)} aria-label="Search"><Search size={16} />{!mobile && <><span>Search people, tasks, pages</span><kbd><Command size={11} />K</kbd></>}</button>
           <div className="ta-clockpair" aria-label="Local times">
             <span><small>PH</small><b>{now ? fmtTime(now, "Asia/Manila") : "--:--"}</b></span>

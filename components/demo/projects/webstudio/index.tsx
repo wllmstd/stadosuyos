@@ -52,7 +52,7 @@ export default function WebStudio({ mode }: DemoProps) {
 
   return (
     <div className="da ws" data-mode={mode}>
-      <header className="ws-top"><button className="ws-logo" onClick={() => { setStage("idea"); setStep(0); }} aria-label="WebStudio home"><Image loading="eager" src="/media/webstudio/logo.webp" alt="WebStudio" width={293} height={158} unoptimized /></button>
+      <header className="ws-top"><button className="ws-logo" onClick={() => { setStage("idea"); setStep(0); }} aria-label="WebStudio home"><Image loading="eager" src="/media/webstudio/logo-dark.svg" alt="WebStudio" width={281} height={64} unoptimized /></button>
         <span className="ws-pill"><i />Internal prototype · AI simulated</span>
         <div className="ws-top__r">{guest ? <span className="ws-guest">Guest</span> : <><button className="ws-ghost" onClick={() => setAuth(true)}>Sign in</button>{!mobile && <button className="ws-btn ws-btn--sm" onClick={() => setAuth(true)}>Create account</button>}</>}</div></header>
       {stage !== "idea" && <div className="ws-prog" role="progressbar" aria-valuenow={Math.round(progress * 100)}><i style={{ width: `${progress * 100}%` }} /></div>}

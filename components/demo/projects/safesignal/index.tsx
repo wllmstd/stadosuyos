@@ -56,7 +56,7 @@ export default function SafeSignal({ mode }: DemoProps) {
 
   if (!started) {
     return (
-      <div className="da ss ss-splash" data-mode={mode}><div className="ss-splash__in"><Image loading="eager" src="/media/safesignal/logo.webp" alt="SafeSignal" width={273} height={182} unoptimized /><h1>Stay safe. Stay connected.</h1><p>Alerts, maps and help for your community.</p>
+      <div className="da ss ss-splash" data-mode={mode}><div className="ss-splash__in"><Image loading="eager" src="/media/safesignal/logo-dark.svg" alt="SafeSignal" width={276} height={64} unoptimized /><h1>Stay safe. Stay connected.</h1><p>Alerts, maps and help for your community.</p>
         <div className="ss-lang" role="radiogroup" aria-label="Language">{([["en", "English"], ["tl", "Tagalog"], ["ceb", "Bisaya"]] as [Lang, string][]).map(([k, l]) => <button key={k} role="radio" aria-checked={lang === k} className={cx(lang === k && "is-on")} onClick={() => setLang(k)}>{l}</button>)}</div>
         <button className="ss-btn" onClick={() => setStarted(true)}>{t.cont}</button><small>Prototype with sample data. Not for real emergencies.</small></div></div>
     );
@@ -65,8 +65,8 @@ export default function SafeSignal({ mode }: DemoProps) {
 
   return (
     <div className="da ss" data-mode={mode}>
-      {!mobile && <header className="ss-top"><Image loading="eager" src="/media/safesignal/logo.webp" alt="SafeSignal" width={273} height={182} unoptimized /><nav aria-label="Primary">{MAIN.map(([id, l, I]) => <button key={id} className={cx(v === id && "is-on")} onClick={() => go(id)}><I size={16} />{l}</button>)}</nav><button className="ss-btn ss-btn--sm" onClick={() => go("report")}><Plus size={15} />{t.report}</button></header>}
-      {mobile && v !== "sos" && <header className="ss-mtop">{v === "home" ? <Image loading="eager" src="/media/safesignal/logo.webp" alt="SafeSignal" width={273} height={182} unoptimized /> : <><button className="ss-back" onClick={() => go("home")} aria-label="Back"><ArrowLeft size={20} /></button><h2>{MAIN.find((m) => m[0] === v)?.[1] ?? (v === "report" ? t.report : "")}</h2></>}<button className="ss-lang-mini" onClick={() => setLang(lang === "en" ? "tl" : lang === "tl" ? "ceb" : "en")} aria-label="Change language">{lang.toUpperCase()}</button></header>}
+      {!mobile && <header className="ss-top"><Image loading="eager" src="/media/safesignal/logo-dark.svg" alt="SafeSignal" width={276} height={64} unoptimized /><nav aria-label="Primary">{MAIN.map(([id, l, I]) => <button key={id} className={cx(v === id && "is-on")} onClick={() => go(id)}><I size={16} />{l}</button>)}</nav><button className="ss-btn ss-btn--sm" onClick={() => go("report")}><Plus size={15} />{t.report}</button></header>}
+      {mobile && v !== "sos" && <header className="ss-mtop">{v === "home" ? <Image loading="eager" src="/media/safesignal/logo-dark.svg" alt="SafeSignal" width={276} height={64} unoptimized /> : <><button className="ss-back" onClick={() => go("home")} aria-label="Back"><ArrowLeft size={20} /></button><h2>{MAIN.find((m) => m[0] === v)?.[1] ?? (v === "report" ? t.report : "")}</h2></>}<button className="ss-lang-mini" onClick={() => setLang(lang === "en" ? "tl" : lang === "tl" ? "ceb" : "en")} aria-label="Change language">{lang.toUpperCase()}</button></header>}
       <main className="ss-main d-scroll">
         {v === "home" && (
           <div className="ss-page"><div className="ss-hello"><h1>{t.hi}</h1><p><MapPin size={14} />Brgy. San Roque, Riverside</p></div>

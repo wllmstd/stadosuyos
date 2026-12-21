@@ -56,7 +56,7 @@ export default function CropLedger({ mode }: DemoProps) {
         <div className="cl-auth">
           {!mobile && (
             <aside className="cl-auth__art">
-              <div className="cl-auth__top"><Image loading="eager" src="/media/cropledger/logo.webp" alt="CropLedger" width={177} height={36} unoptimized /></div>
+              <div className="cl-auth__top"><Image loading="eager" src="/media/cropledger/logo-dark.svg" alt="CropLedger" width={294} height={64} unoptimized /></div>
               <Rows />
               <div className="cl-auth__copy">
                 <h1>Financial clarity for smart farm operations.</h1>
@@ -66,7 +66,7 @@ export default function CropLedger({ mode }: DemoProps) {
             </aside>
           )}
           <form className="cl-auth__form" onSubmit={(e) => { e.preventDefault(); setAuthed(true); }}>
-            {mobile && <Image loading="eager" src="/media/cropledger/logo.webp" alt="CropLedger" width={177} height={36} unoptimized style={{ marginBottom: 30 }} />}
+            {mobile && <Image loading="eager" src="/media/cropledger/logo.svg" alt="CropLedger" width={294} height={64} unoptimized style={{ marginBottom: 30 }} />}
             <h2>{signup ? "Create your account" : "Welcome back"}</h2>
             <p className="cl-mut">{signup ? "Set up a ledger for your operation in a minute." : "Sign in to your receivables desk."}</p>
             {signup && <label>Farm or company<input defaultValue="Rolling Hills Produce" /></label>}
@@ -92,7 +92,7 @@ export default function CropLedger({ mode }: DemoProps) {
     <div className="da cl" data-mode={mode}>
       {!mobile && (
         <aside className="cl-side">
-          <Image loading="eager" className="cl-side__logo" src="/media/cropledger/logo.webp" alt="CropLedger" width={177} height={36} unoptimized />
+          <Image loading="eager" className="cl-side__logo" src="/media/cropledger/logo.svg" alt="CropLedger" width={294} height={64} unoptimized />
           <nav aria-label="Primary">
             {NAV.map(([id, l, I]) => <button key={id} className={cx("cl-nav", view === id && "is-on")} onClick={() => setView(id)}><I size={17} />{l}</button>)}
           </nav>
@@ -101,7 +101,7 @@ export default function CropLedger({ mode }: DemoProps) {
         </aside>
       )}
       <main className="cl-main d-scroll">
-        {mobile && <header className="cl-mtop"><Image loading="eager" src="/media/cropledger/logo.webp" alt="CropLedger" width={177} height={36} unoptimized /><span className="cl-sync cl-sync--m"><i />Synced</span></header>}
+        {mobile && <header className="cl-mtop"><Image loading="eager" src="/media/cropledger/logo.svg" alt="CropLedger" width={294} height={64} unoptimized /><span className="cl-sync cl-sync--m"><i />Synced</span></header>}
         {view === "ar" && <AR {...props} />}
         {view === "entry" && <Entry {...props} />}
         {view === "match" && <Match {...props} />}
@@ -284,7 +284,7 @@ function Stmt({ inv, say, b }: P) {
       <Sheet open={!!cur} onClose={() => setC(null)} title="Statement preview" wide>
         {cur && (
           <article className="cl-paper">
-            <header><Image loading="eager" src="/media/cropledger/logo.webp" alt="CropLedger" width={177} height={36} unoptimized /><span>Statement of account<small>{new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })}</small></span></header>
+            <header><Image loading="eager" src="/media/cropledger/logo.svg" alt="CropLedger" width={294} height={64} unoptimized /><span>Statement of account<small>{new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })}</small></span></header>
             <p className="cl-eyebrow">Bill to</p><h3>{cur.n}</h3>
             <table><thead><tr><th>Invoice</th><th>Date</th><th>Age</th><th>Balance</th></tr></thead>
               <tbody>{cur.items.map((i) => <tr key={i.id}><td className="cl-mono">{i.id}</td><td>{dt(i.age)}</td><td>{i.age}d</td><td className="cl-mono">{usd(bal(i))}</td></tr>)}</tbody>

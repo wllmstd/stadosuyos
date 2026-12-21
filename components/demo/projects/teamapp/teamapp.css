@@ -28,7 +28,7 @@
 /* shell */
 .ta-side-nav { width: 232px; flex: none; display: flex; flex-direction: column; padding: 18px 14px; border-right: 1px solid var(--line); background: rgba(8,12,22,.55); }
 .ta-logo { width: 100%; display: grid; justify-items: start; padding: 4px 8px 16px; }
-.ta-logo img { width: 86px; height: auto; }
+.ta-logo img { width: 156px; height: auto; }
 .ta-side-nav nav { display: grid; gap: 3px; }
 .ta-nav { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 11px; color: #aab5ca; font-weight: 600; font-size: 13.5px; position: relative; }
 .ta-nav:hover { background: rgba(255,255,255,.05); color: #fff; }
@@ -214,7 +214,7 @@
 /* ── mobile ── */
 .ta[data-mode="mobile"] .ta-main { position: absolute; inset: 0; }
 .ta[data-mode="mobile"] .ta-top { height: auto; padding: calc(var(--safe-top) + 4px) 18px 10px; gap: 10px; border: 0; }
-.ta-top__logo { height: 34px; width: auto; margin-right: auto; }
+.ta-top__logo { height: 28px; width: auto; margin-right: auto; }
 .ta[data-mode="mobile"] .ta-searchbtn { flex: none; width: 38px; height: 38px; padding: 0; justify-content: center; max-width: none; }
 .ta[data-mode="mobile"] .ta-clockpair { margin-left: 0; gap: 5px; } .ta[data-mode="mobile"] .ta-clockpair span { padding: 0 8px; height: 34px; } .ta[data-mode="mobile"] .ta-clockpair small { display: none; }
 .ta[data-mode="mobile"] .ta-view { padding-bottom: 96px; }

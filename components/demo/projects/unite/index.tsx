@@ -61,7 +61,7 @@ export default function Unite({ mode }: DemoProps) {
     <div className="da un" data-mode={mode}>
       <div className="un-scroll d-scroll" ref={scroll}>
         <header className="un-head">
-          <button onClick={() => go("home")} aria-label="Unite home"><Image loading="eager" src="/media/unite/logo.webp" alt="Unite" width={283} height={91} unoptimized /></button>
+          <button onClick={() => go("home")} aria-label="Unite home"><Image loading="eager" src="/media/unite/logo.svg" alt="Unite" width={177} height={64} unoptimized /></button>
           {!mobile && <nav aria-label="Primary">{NAV.map(([p, l]) => <button key={p} className={cx(page === p && "is-on")} onClick={() => go(p)}>{l}</button>)}</nav>}
           <button className="un-btn un-btn--red un-head__give" onClick={() => setGive(true)}><Heart size={15} />Donate</button>
           {mobile && <button className="un-burger" onClick={() => setMenu((m) => !m)} aria-label="Menu" aria-expanded={menu}>{menu ? <X size={20} /> : <Menu size={20} />}</button>}
@@ -98,7 +98,7 @@ export default function Unite({ mode }: DemoProps) {
 
         {page === "news" && <News />}
 
-        <footer className="un-foot"><div className="un-wrap un-foot__in"><div><Image loading="eager" src="/media/unite/logo.webp" alt="Unite" width={283} height={91} unoptimized /><p>Community Harvest is a sample nonprofit used for this prototype. Tax ID 00-0000000.</p></div>
+        <footer className="un-foot"><div className="un-wrap un-foot__in"><div><Image loading="eager" src="/media/unite/logo-dark.svg" alt="Unite" width={177} height={64} unoptimized /><p>Community Harvest is a sample nonprofit used for this prototype. Tax ID 00-0000000.</p></div>
           <div><h4>Explore</h4>{NAV.map(([p, l]) => <button key={p} onClick={() => go(p)}>{l}</button>)}</div><div><h4>Contact</h4><p>hello@example.org</p><p>(555) 010-0199</p><p>100 Example Street, Demo City</p></div></div><p className="un-fine">© 2026 Community Harvest. Prototype with sample content.</p></footer>
       </div>
 

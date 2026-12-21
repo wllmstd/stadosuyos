@@ -73,7 +73,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           </div>
           {p.logo && (
             <div className={`plate plate--${p.plate}`} data-r="stamp" style={{ ["--d" as string]: "300ms" }}>
-              <Image src={p.logo.src} alt={`${p.title} logo`} width={p.logo.w} height={p.logo.h} sizes="280px" />
+              <Image src={p.plate === "ink" ? p.logo.src.replace(/logo\.svg$/, "logo-dark.svg") : p.logo.src} alt={`${p.title} logo`} width={p.logo.w} height={p.logo.h} sizes="280px" />
             </div>
           )}
         </div>
@@ -148,22 +148,14 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         </div>
       </section>
 
-      <div className="tone-sand slant grain gallery-wrap">
-        {hasDemo(p.slug) ? (
-          <div className="wrap">
-            <details className="orig">
-              <summary className="orig__sum">
-                <span className="label">Original design files</span>
-                <span className="orig__t">{p.images.length} Figma {p.images.length === 1 ? "screen" : "screens"} this prototype was rebuilt from</span>
-                <span className="orig__chev" aria-hidden="true">+</span>
-              </summary>
-              <Gallery project={p} />
-            </details>
-          </div>
-        ) : (
+      {hasDemo(p.slug) ? (
+        // the original Figma screens are kept out of the page; this sand band just keeps the section rhythm
+        <div className="tone-sand slant grain gallery-wrap gallery-wrap--bare" aria-hidden="true" />
+      ) : (
+        <div className="tone-sand slant grain gallery-wrap">
           <Gallery project={p} />
-        )}
-      </div>
+        </div>
+      )}
 
       <section className="hire tone-blue grain grain--dark on-dark" aria-label="Work with me">
         <div className="wrap hire__in">

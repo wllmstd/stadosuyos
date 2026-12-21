@@ -8,7 +8,7 @@
 .case__title { font-size: clamp(56px, 11vw, 156px); line-height: 0.84; margin: 10px 0 8px; }
 .case__tagline { font-size: clamp(19px, 2.2vw, 28px); line-height: 1.25; max-width: 32ch; font-weight: 500; }
 .case__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.plate { width: clamp(150px, 22vw, 280px); aspect-ratio: 1; padding: 24px; display: grid; place-items: center; border-radius: var(--radius); box-shadow: 0 0 0 2px var(--ink), 8px 8px 0 var(--ink); transform: rotate(2deg); }
+.plate { width: clamp(230px, 27vw, 360px); padding: clamp(26px, 3vw, 38px) clamp(26px, 3vw, 42px); display: grid; place-items: center; border-radius: var(--radius); box-shadow: 0 0 0 2px var(--ink), 8px 8px 0 var(--ink); transform: rotate(2deg); }
 .plate img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 .plate--ink { background: var(--ink); }
 .plate--paper { background: var(--card); }
@@ -71,19 +71,11 @@
 .case__demo { max-width: 1240px; margin-inline: auto; }
 .case__demolabel { margin: 0 0 12px; color: var(--taupe-ink); }
 
-.orig { border-radius: var(--radius); background: var(--card); box-shadow: 0 0 0 2px var(--ink); overflow: hidden; margin-top: clamp(8px, 2vw, 24px); }
-.orig__sum { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 18px 22px; }
-.orig__sum::-webkit-details-marker { display: none; }
-.orig__sum:focus-visible { outline: 3px solid var(--cerulean); outline-offset: -3px; }
-.orig__t { font-weight: 600; }
-.orig__chev { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--sand); display: grid; place-items: center; font: 500 20px/1 var(--f-mono); transition: transform 0.3s var(--struck); }
-.orig[open] .orig__chev { transform: rotate(45deg); }
-.orig[open] .orig__sum { box-shadow: 0 2px 0 var(--ink); }
-.orig .gallery { padding-top: 8px; }
-.orig .gallery .wrap { width: auto; padding-inline: clamp(14px, 3vw, 30px); }
 .hire { padding: clamp(56px, 9vw, 110px) 0; }
 .hire__in { display: grid; gap: clamp(24px, 4vw, 56px); align-items: center; }
 @media (min-width: 900px) { .hire__in { grid-template-columns: 1.3fr 1fr; } }
 .hire .headline { font-size: clamp(44px, 6vw, 84px); }
 .hire .lede { max-width: 48ch; margin-top: 14px; }
 .hire__cta { display: grid; gap: 14px; justify-items: start; }
+
+.gallery-wrap--bare { padding-block: calc(var(--cut) * 1.15); min-height: 0; }
